@@ -1,0 +1,354 @@
+/* =====================================================================
+   Gouden Grenzen — e-book opmaak (A5)
+   Huisstijl: crème papier, goud, warme zwart-tinten, aubergine accenten
+   ===================================================================== */
+
+@font-face { font-family: "Playfair"; font-weight: 400; font-style: normal; src: url("{{FONTS}}/playfair-display/files/playfair-display-latin-400-normal.woff2"); }
+@font-face { font-family: "Playfair"; font-weight: 400; font-style: italic; src: url("{{FONTS}}/playfair-display/files/playfair-display-latin-400-italic.woff2"); }
+@font-face { font-family: "Playfair"; font-weight: 600; font-style: normal; src: url("{{FONTS}}/playfair-display/files/playfair-display-latin-600-normal.woff2"); }
+@font-face { font-family: "Playfair"; font-weight: 700; font-style: normal; src: url("{{FONTS}}/playfair-display/files/playfair-display-latin-700-normal.woff2"); }
+@font-face { font-family: "Lato"; font-weight: 400; font-style: normal; src: url("{{FONTS}}/lato/files/lato-latin-400-normal.woff2"); }
+@font-face { font-family: "Lato"; font-weight: 400; font-style: italic; src: url("{{FONTS}}/lato/files/lato-latin-400-italic.woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; font-style: normal; src: url("{{FONTS}}/lato/files/lato-latin-700-normal.woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 500; font-style: normal; src: url("{{FONTS}}/caveat/files/caveat-latin-500-normal.woff2"); }
+
+:root {
+  --paper: #fbf7ef;
+  --cream: #f3ead9;
+  --cream-2: #ece0c8;
+  --gold: #b8892c;
+  --gold-2: #d4ab55;
+  --gold-soft: #e9d5a6;
+  --ink: #221c18;
+  --text: #3d342d;
+  --muted: #8a7b6a;
+  --plum: #2a1a2e;
+  --plum-2: #3b2741;
+  --line: #ddcfb4;
+  --rose: #f6e6e3;
+  --rose-ink: #9a3f3a;
+  --sage: #e8efe2;
+  --sage-ink: #3f6b3a;
+}
+
+@page {
+  size: 148mm 210mm;
+  margin: 17mm 15mm 19mm 15mm;
+  background: var(--paper);
+  @bottom-left {
+    content: "GOUDEN GRENZEN";
+    font-family: "Lato";
+    font-size: 6.5pt;
+    letter-spacing: 0.18em;
+    color: #b39a6a;
+    vertical-align: top;
+    padding-top: 6mm;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: "Playfair";
+    font-size: 9pt;
+    color: var(--gold);
+    vertical-align: top;
+    padding-top: 5mm;
+  }
+}
+
+@page full {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: "Lato", sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.6;
+  color: var(--text);
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  orphans: 3;
+  widows: 3;
+}
+
+p { margin: 0 0 2.6mm; }
+strong { color: var(--ink); }
+em { font-style: italic; }
+
+h1, h2, h3, h4 {
+  font-family: "Playfair", serif;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+  break-after: avoid;
+  hyphens: manual;
+}
+h2 { font-size: 14.5pt; margin: 5mm 0 2.4mm; }
+h3 { font-size: 11.5pt; margin: 4.5mm 0 2mm; }
+h2 + h3 { margin-top: 2mm; }
+h2 .gold, h1 .gold, .gold { color: var(--gold); }
+
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+
+.page { break-before: page; }
+.avoid { break-inside: avoid; }
+.center { text-align: center; }
+.small { font-size: 8.4pt; color: var(--muted); }
+.script { font-family: "Caveat", cursive; font-weight: 500; }
+
+/* ---------- Kicker (ook gebruikt voor de inhoudsopgave) ---------- */
+.kicker {
+  font-family: "Lato";
+  font-weight: 700;
+  font-size: 7pt;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  margin: 0 0 2mm;
+}
+
+/* ---------- Volledige pagina's (kaft, delen, achterkant) ---------- */
+.full {
+  page: full;
+  width: 148mm;
+  height: 210mm;
+  position: relative;
+  overflow: hidden;
+  break-before: page;
+  break-after: page;
+}
+
+/* ---------- Kaft ---------- */
+.cover { background: linear-gradient(180deg, #fbf6ec 0%, #f6eddc 100%); text-align: center; }
+.cover .topline {
+  position: absolute; top: 15mm; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center; gap: 4mm;
+  font-family: "Lato"; font-size: 8pt; letter-spacing: 0.32em; color: var(--ink);
+}
+.cover .topline i { display: block; width: 16mm; height: 0.35mm; background: var(--gold); }
+.cover .t1 {
+  position: absolute; top: 24mm; left: 0; right: 0;
+  font-family: "Playfair"; font-weight: 700; font-size: 54pt; line-height: 1; color: var(--gold); letter-spacing: -0.01em;
+}
+.cover .t2 {
+  position: absolute; top: 45mm; left: 0; right: 0;
+  font-family: "Playfair"; font-weight: 700; font-size: 54pt; line-height: 1; color: var(--ink); letter-spacing: -0.01em;
+}
+.cover .tag {
+  position: absolute; top: 70mm; left: 0; right: 0;
+  font-family: "Lato"; font-size: 10pt; color: var(--ink); letter-spacing: 0.02em;
+}
+.cover .swoosh { position: absolute; top: 78mm; left: 50%; width: 46mm; margin-left: -23mm; }
+.cover .art { position: absolute; left: 0; right: 0; bottom: 0; height: 120mm; }
+.cover .art svg { width: 100%; height: 100%; display: block; }
+.cover .seal {
+  position: absolute; right: 9mm; top: 96mm;
+  width: 40mm; height: 40mm; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1d58e 0%, #d4ab55 45%, #b8892c 100%);
+  box-shadow: 0 1.5mm 4mm rgba(80, 50, 10, 0.25);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: "Lato"; font-size: 7.6pt; line-height: 1.3; color: #2a1d0c; padding: 4mm;
+}
+.cover .seal b { font-weight: 700; display: block; }
+.cover .brand {
+  position: absolute; left: 0; right: 0; bottom: 8mm;
+  font-family: "Lato"; font-weight: 700; font-size: 7pt; letter-spacing: 0.3em; color: #fbf3e2;
+}
+
+/* ---------- Titelpagina & colofon ---------- */
+.titlepage { text-align: center; padding-top: 38mm; }
+.titlepage .t { font-family: "Playfair"; font-weight: 700; font-size: 32pt; line-height: 1.05; color: var(--ink); }
+.titlepage .t span { color: var(--gold); display: block; }
+.titlepage .rule { width: 18mm; height: 0.5mm; background: var(--gold); margin: 7mm auto; }
+.titlepage .sub { font-family: "Playfair"; font-style: italic; font-size: 12pt; color: var(--text); max-width: 90mm; margin: 0 auto; line-height: 1.45; }
+.titlepage .by { margin-top: 40mm; font-size: 8pt; letter-spacing: 0.25em; color: var(--muted); }
+
+.colofon { padding-top: 92mm; font-size: 7.8pt; line-height: 1.55; color: var(--muted); }
+.colofon p { margin-bottom: 2.2mm; }
+.colofon strong { color: var(--text); }
+
+/* ---------- Inhoudsopgave ---------- */
+.toc h1 { font-size: 22pt; margin: 0 0 3.5mm; }
+.toc .part-row {
+  font-family: "Lato"; font-weight: 700; font-size: 7pt; letter-spacing: 0.22em; color: var(--gold);
+  margin: 3mm 0 1mm; break-after: avoid;
+}
+.toc .row { display: flex; align-items: baseline; gap: 2mm; margin: 0 0 0.9mm; font-size: 8.8pt; }
+.toc .row .n { font-family: "Playfair"; color: var(--gold); width: 6mm; flex: none; }
+.toc .row .label { color: var(--ink); }
+.toc .row .dots { flex: 1; border-bottom: 0.3mm dotted #c9b48a; transform: translateY(-1mm); }
+.toc .row .p { font-family: "Playfair"; color: var(--ink); min-width: 6mm; text-align: right; }
+
+/* ---------- Deel-openers ---------- */
+.part { background: var(--plum); color: #eadfcf; }
+.part .inner { position: absolute; left: 16mm; right: 16mm; top: 50mm; }
+.part .label { font-family: "Lato"; font-weight: 700; font-size: 7.5pt; letter-spacing: 0.3em; color: var(--gold-2); }
+.part .big { font-family: "Playfair"; font-weight: 700; font-size: 92pt; line-height: 0.9; color: var(--gold-2); margin: 4mm 0 2mm; }
+.part h1 { color: #fff; font-size: 28pt; margin: 0 0 6mm; }
+.part p { font-size: 10pt; line-height: 1.65; color: #d9cbd8; max-width: 100mm; }
+.part .rule { width: 18mm; height: 0.5mm; background: var(--gold-2); margin: 0 0 6mm; }
+.part .foot { position: absolute; left: 16mm; bottom: 14mm; font-family: "Caveat"; font-size: 18pt; color: var(--gold-2); }
+.part .leaf { position: absolute; right: -6mm; bottom: -4mm; width: 70mm; opacity: 0.35; }
+
+/* ---------- Hoofdstuk-openers ---------- */
+.chapter { break-before: page; }
+.chapter-head { margin: 0 0 6mm; padding-top: 4mm; }
+.chapter-head .num {
+  font-family: "Playfair"; font-weight: 700; font-size: 56pt; line-height: 0.9; color: var(--gold);
+}
+.chapter-head h1 { font-size: 22pt; margin: 3mm 0 3mm; }
+.chapter-head .rule { width: 14mm; height: 0.5mm; background: var(--gold); margin: 0 0 4mm; }
+.lede { font-family: "Playfair"; font-style: italic; font-size: 11pt; line-height: 1.5; color: var(--text); }
+
+/* ---------- Kaders ---------- */
+.box {
+  border-radius: 3mm;
+  padding: 4mm 4.5mm 2.5mm;
+  margin: 3.2mm 0 3.6mm;
+  break-inside: avoid;
+}
+.box > h3:first-child, .box > h4:first-child { margin-top: 0; }
+.box .label {
+  font-family: "Lato"; font-weight: 700; font-size: 6.8pt; letter-spacing: 0.2em; margin-bottom: 1.6mm; display: block;
+}
+.box ul { padding-left: 0; list-style: none; }
+.box li { position: relative; padding-left: 5mm; }
+
+.box.recognize { background: var(--rose); }
+.box.recognize .label { color: var(--rose-ink); }
+.box.recognize li::before { content: "✗"; position: absolute; left: 0; color: var(--rose-ink); font-weight: 700; }
+
+.box.good { background: var(--sage); }
+.box.good .label { color: var(--sage-ink); }
+.box.good li::before { content: "✓"; position: absolute; left: 0; color: var(--sage-ink); font-weight: 700; }
+
+.box.rule {
+  background: #fff8e8;
+  border: 0.45mm solid var(--gold-2);
+  text-align: center;
+  padding: 5mm 6mm 4mm;
+}
+.box.rule .label { color: var(--gold); }
+.box.rule p { font-family: "Playfair"; font-size: 12pt; line-height: 1.4; color: var(--ink); margin-bottom: 1mm; }
+
+.box.say { background: var(--cream); }
+.box.say .label { color: var(--gold); }
+.box.say li { padding-left: 6mm; font-style: italic; color: var(--ink); }
+.box.say li::before { content: "“"; position: absolute; left: 0; top: -1.6mm; font-family: "Playfair"; font-size: 17pt; color: var(--gold); font-style: normal; }
+
+.box.case { background: #fff; border-left: 1mm solid var(--gold-2); border-radius: 0 3mm 3mm 0; }
+.box.case .label { color: var(--gold); }
+
+.box.tip { background: var(--plum); color: #e9dee8; }
+.box.tip .label { color: var(--gold-2); }
+.box.tip strong { color: #fff; }
+
+.box.exercise { background: #fff; border: 0.35mm solid var(--line); }
+.box.exercise .label { color: var(--gold); }
+
+/* Tactiek-kaartjes */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0 4mm; }
+.card { background: #fff; border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 3mm 3.2mm 1.5mm; break-inside: avoid; font-size: 8.6pt; line-height: 1.5; }
+.card h4 { font-size: 10pt; margin: 0 0 1.2mm; color: var(--ink); }
+.card p { margin-bottom: 1.5mm; }
+
+/* Twee kolommen: wel / niet */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.compare > div { border-radius: 2.5mm; padding: 3mm 3.2mm 1.5mm; font-size: 8.6pt; }
+.compare h4 { font-size: 9.6pt; margin: 0 0 1.5mm; }
+.compare .no { background: var(--rose); }
+.compare .no h4 { color: var(--rose-ink); }
+.compare .yes { background: var(--sage); }
+.compare .yes h4 { color: var(--sage-ink); }
+.compare ul { padding-left: 4mm; margin-bottom: 1mm; }
+
+/* ---------- Werkbladen ---------- */
+.lines {
+  margin: 1mm 0 4mm;
+  break-inside: avoid;
+  background-image: linear-gradient(to bottom, transparent 7.1mm, #cdbb98 7.1mm, #cdbb98 7.5mm);
+  background-size: 100% 7.5mm;
+  background-repeat: repeat-y;
+}
+.l1 { height: 7.5mm; } .l2 { height: 15mm; } .l3 { height: 22.5mm; } .l4 { height: 30mm; } .l5 { height: 37.5mm; }
+.l6 { height: 45mm; } .l8 { height: 60mm; } .l10 { height: 75mm; } .l12 { height: 90mm; } .l20 { height: 150mm; }
+
+.q { font-weight: 700; color: var(--ink); margin: 3mm 0 0.5mm; break-after: avoid; }
+.q .n { color: var(--gold); font-family: "Playfair"; margin-right: 1.5mm; }
+
+.checks { list-style: none; padding: 0; }
+.checks li { position: relative; padding-left: 7mm; margin-bottom: 2mm; }
+.checks li::before {
+  content: ""; position: absolute; left: 0; top: 0.6mm;
+  width: 3.6mm; height: 3.6mm; border: 0.35mm solid var(--gold); border-radius: 0.8mm; background: #fff;
+}
+
+.scale { display: flex; gap: 1.6mm; margin: 1.5mm 0 4mm; }
+.scale span {
+  width: 7.4mm; height: 7.4mm; border-radius: 50%; border: 0.35mm solid var(--gold-2);
+  display: flex; align-items: center; justify-content: center; font-size: 7.5pt; color: var(--muted); background: #fff;
+}
+.scale-legend { display: flex; justify-content: space-between; font-size: 7pt; color: var(--muted); width: 88mm; margin-top: -3mm; margin-bottom: 4mm; }
+
+table.grid { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin: 2mm 0 4mm; }
+table.grid tr { break-inside: avoid; }
+table.grid.keep { break-inside: avoid; }
+table.grid th { background: var(--cream); color: var(--ink); font-weight: 700; text-align: left; padding: 1.8mm 2mm; border: 0.3mm solid var(--line); }
+table.grid td { border: 0.3mm solid var(--line); padding: 1.8mm 2mm; height: 9mm; vertical-align: top; background: #fff; }
+table.grid.tall td { height: 14mm; }
+table.days td { height: 5.9mm; padding-top: 1mm; padding-bottom: 1mm; text-align: center; vertical-align: middle; }
+table.days td.d { width: 9mm; color: var(--gold); font-family: "Playfair"; background: var(--cream); }
+table.days td.t { text-align: left; font-size: 7.8pt; color: var(--text); }
+
+/* ---------- Samenvatting ---------- */
+.summary {
+  background: var(--plum); color: #e9dee8; border-radius: 3mm; padding: 3.8mm 4.5mm 2.4mm; margin: 4mm 0 0; font-size: 8.8pt; line-height: 1.5; break-inside: avoid;
+}
+.summary .label { font-family: "Lato"; font-weight: 700; font-size: 6.8pt; letter-spacing: 0.2em; color: var(--gold-2); display: block; margin-bottom: 1.8mm; }
+.summary ul { list-style: none; padding: 0; margin: 0 0 1mm; }
+.summary li { position: relative; padding-left: 5mm; }
+.summary li::before { content: "◆"; position: absolute; left: 0; color: var(--gold-2); font-size: 6pt; top: 0.9mm; }
+.summary strong { color: #fff; }
+
+.quote {
+  text-align: center; margin: 7mm 6mm; break-inside: avoid;
+  font-family: "Playfair"; font-style: italic; font-size: 13pt; line-height: 1.45; color: var(--ink);
+}
+.quote::before, .quote::after { content: ""; display: block; width: 12mm; height: 0.4mm; background: var(--gold-2); margin: 3mm auto; }
+
+/* ---------- Spiekbrief ---------- */
+.cheat { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+.cheat .c { background: #fff; border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 2.8mm 3mm 1.5mm; font-size: 8pt; line-height: 1.45; break-inside: avoid; }
+.cheat .c h4 { font-size: 9.4pt; margin: 0 0 1mm; color: var(--gold); }
+.cheat .c p { margin-bottom: 1mm; font-style: italic; color: var(--ink); }
+
+/* ---------- Notities ---------- */
+.notes h2 { margin-top: 0; }
+.notes .lines { height: 150mm; }
+
+/* ---------- Achterkant ---------- */
+.back { background: var(--plum); color: #e4d8e3; }
+.back .inner { position: absolute; left: 16mm; right: 16mm; top: 24mm; }
+.back .script { font-size: 30pt; color: var(--gold-2); line-height: 1; }
+.back h2 { color: #fff; font-size: 17pt; margin: 6mm 0 4mm; }
+.back p { font-size: 9.2pt; line-height: 1.65; }
+.back ul { list-style: none; padding: 0; margin: 4mm 0; }
+.back li { padding: 1.6mm 0; border-bottom: 0.25mm solid rgba(212, 171, 85, 0.25); font-size: 9pt; }
+.back li b { color: var(--gold-2); font-family: "Playfair"; margin-right: 2mm; }
+.back .foot {
+  position: absolute; left: 16mm; right: 16mm; bottom: 12mm;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-size: 7pt; color: #b7a6b5; letter-spacing: 0.04em;
+}
+.back .foot .logo { font-family: "Playfair"; font-weight: 700; font-size: 13pt; color: #fff; letter-spacing: 0; }
+.back .foot .logo span { color: var(--gold-2); }
